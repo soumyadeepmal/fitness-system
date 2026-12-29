@@ -7,9 +7,11 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 function render() {
   var app = document.getElementById('app');
   var nav = document.getElementById('nav');
-  if (!S.onboarded) { app.innerHTML = viewWelcome(); nav.innerHTML = ''; nav.style.display = 'none'; return; }
-  if (!S.place) { app.innerHTML = viewPlace(); nav.innerHTML = ''; nav.style.display = 'none'; return; }
+  var foot = document.querySelector('.sitefoot');
+  if (!S.onboarded) { app.innerHTML = viewWelcome(); nav.innerHTML = ''; nav.style.display = 'none'; if (foot) foot.style.display = 'none'; return; }
+  if (!S.place) { app.innerHTML = viewPlace(); nav.innerHTML = ''; nav.style.display = 'none'; if (foot) foot.style.display = 'none'; return; }
   nav.style.display = '';
+  if (foot) foot.style.display = '';
   var body = TAB === 'plan' ? viewPlan() : TAB === 'log' ? viewLog() : TAB === 'progress' ? viewProgress() : TAB === 'help' ? viewHelp() : viewToday();
   app.innerHTML = topBar() + body + '<div class="navpad"></div>';
   nav.innerHTML = navBar();
@@ -22,7 +24,6 @@ function viewWelcome() {
     '<h1 class="wtitle">FITNESS<br>SYSTEM</h1>' +
     '<div class="wline"></div>' +
     '<p class="wby">Created by Soumyadeep Mal</p>' +
-    '<p class="wsub">Free. No ads. No premium.</p>' +
     '<button class="btn gold wbtn" data-act="start-app">Continue</button>' +
     '<p class="wtiny">Made by Soumyadeep</p>' +
   '</div>';
