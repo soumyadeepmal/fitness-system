@@ -1,4 +1,4 @@
-var CACHE = 'fitness-system-v1';
+var CACHE = 'fitness-system-v4';
 var FILES = ['./', './index.html', './styles.css', './data.js', './app.js', './views.js', './ui.js', './main.js', './manifest.json', './icon.svg', './icon-192.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

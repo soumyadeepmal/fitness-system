@@ -1,15 +1,15 @@
-/* Fitness System - core state and helpers. Made by Soumyadeep. */
-var KEY = 'fs_v1';
+/* Fitness System v2 - state and helpers. Created by Soumyadeep Mal. */
+var KEY = 'fs_v2';
 var S = loadState();
 
 function defaults() {
-  return { v: 1, plan: 'home-beginner', place: 'home', level: 'beginner',
-    logs: {}, weights: {}, photos: {}, xp: 0, created: dk() };
+  return { v: 2, onboarded: false, place: null, plan: 'home-beginner',
+    logs: {}, weights: {}, photos: {}, created: dk() };
 }
 function loadState() {
   try {
     var raw = JSON.parse(localStorage.getItem(KEY));
-    if (raw && raw.v === 1) return Object.assign(defaults(), raw);
+    if (raw && raw.v === 2) return Object.assign(defaults(), raw);
   } catch (e) {}
   return defaults();
 }
@@ -38,8 +38,13 @@ function isoWeek(k) {
   var w = Math.ceil((((t - y0) / 86400000) + 1) / 7);
   return t.getFullYear() + '-W' + pad(w);
 }
+/* Monday of the week that holds k */
+function weekStart(k) {
+  var d = parseKey(k), shift = (d.getDay() + 6) % 7;
+  return addDays(k, -shift);
+}
 
-/* ---- plan helpers ---- */
+/* ---- plan ---- */
 function plan() { return PLANS[S.plan] || PLANS['home-beginner']; }
 function dayInfo(k) { return plan().week[dowOf(k)]; }
 function logOf(k) { return S.logs[k] || null; }
@@ -47,27 +52,26 @@ function isDone(k) { var l = logOf(k); return !!(l && l.done); }
 
 function streak() {
   var n = 0, k = dk(), guard = 0;
-  if (!isDone(k)) k = addDays(k, -1); /* today can still be pending */
+  if (!isDone(k)) k = addDays(k, -1);
   while (guard++ < 400) {
     var info = dayInfo(k);
     if (isDone(k)) n++;
-    else if (info.type === 'rest') { /* rest days do not break it */ }
+    else if (info.type === 'rest') { /* rest does not break it */ }
     else break;
     k = addDays(k, -1);
   }
   return n;
 }
 
-function levelInfo() {
-  var xp = S.xp || 0, i = 0;
-  for (var j = 0; j < LEVELS.length; j++) if (xp >= LEVELS[j].xp) i = j;
-  var cur = LEVELS[i], next = LEVELS[i + 1] || null;
-  var base = cur.xp, span = next ? next.xp - base : 1;
-  var pct = next ? Math.min(100, Math.round(((xp - base) / span) * 100)) : 100;
-  return { n: i + 1, name: cur.name, xp: xp, next: next, pct: pct, toNext: next ? next.xp - xp : 0 };
+/* ---- week photo rule ---- */
+function weekPhoto(k) { return S.photos[isoWeek(k)] || null; }
+function weekWorkouts(k) {
+  var start = weekStart(k), n = 0;
+  for (var i = 0; i < 7; i++) if (isDone(addDays(start, i))) n++;
+  return n;
 }
-
-function addXp(n) { S.xp = (S.xp || 0) + n; saveState(); }
+/* a week counts as complete only with its photo and at least one workout */
+function weekComplete(k) { return !!(weekPhoto(k) && weekWorkouts(k) > 0); }
 
 function toast(msg) {
   var el = document.getElementById('toast');
@@ -75,5 +79,5 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add('on');
   clearTimeout(el._t);
-  el._t = setTimeout(function () { el.classList.remove('on'); }, 2200);
+  el._t = setTimeout(function () { el.classList.remove('on'); }, 2600);
 }
