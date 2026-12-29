@@ -63,12 +63,13 @@ function navBar() {
 
 function exList(ex, doneArr) {
   return '<div class="exlist">' + ex.map(function (e, i) {
+    var allDone = !!(doneArr && doneArr[i] && doneArr[i].length && doneArr[i].every(Boolean));
     return '<div class="ex" data-act="ex-open" data-i="' + i + '">' +
       '<div class="num">' + (i + 1) + '</div>' +
       '<div class="body"><div class="nm">' + esc(e.n) + '</div>' +
       '<div class="meta">' + esc(e.s) + ' · rest ' + esc(e.r) + '</div>' +
       '<div class="how">' + esc(e.how) + '</div></div>' +
-      '<div class="chev">' + (doneArr && doneArr[i] ? 'done' : 'how') + '</div>' +
+      '<div class="chev">' + (allDone ? 'done' : 'how') + '</div>' +
     '</div>';
   }).join('') + '</div>';
 }
@@ -92,7 +93,8 @@ function weekStrip() {
   var k = dk(), out = '';
   for (var i = -3; i <= 3; i++) {
     var d = addDays(k, i), info = dayInfo(d), dn = isDone(d);
-    var cls = dn ? 'dot done' : (info.type === 'rest' ? 'dot' : 'dot miss');
+    var future = d > dk();
+    var cls = dn ? 'dot done' : (info.type === 'rest' || future ? 'dot' : 'dot miss');
     var label = parseKey(d).toLocaleDateString('en-IN', { weekday: 'narrow' });
     out += '<div style="flex:1;text-align:center">' +
       '<div style="font-size:10.5px;color:var(--dim);margin-bottom:5px">' + label + '</div>' +
@@ -142,8 +144,13 @@ function viewPlan() {
       '<span class="chip">' + (info.type === 'workout' ? 'Workout' : info.type === 'walk' ? 'Walk' : 'Rest') + '</span></div>' +
       (info.ex.length ? exList(info.ex) : '') + '</div>';
   }).join('');
+  var diff = '<div class="seg">' +
+    '<button data-act="diff" data-v="beginner" class="' + (S.diff !== 'intermediate' ? 'on' : '') + '">Beginner</button>' +
+    '<button data-act="diff" data-v="intermediate" class="' + (S.diff === 'intermediate' ? 'on' : '') + '">Intermediate</button>' +
+  '</div>';
   return '<div class="card"><h2>' + plan().name + '</h2><p class="muted">' + plan().sub + '</p>' +
-    '<div class="chips"><span class="chip gold">' + (plan().place === 'home' ? 'Home plan' : 'Gym plan') + '</span></div></div>' + rows +
+    '<div class="chips"><span class="chip gold">' + (plan().place === 'home' ? 'Home plan' : 'Gym plan') + '</span>' +
+    '<span class="chip">' + (S.diff === 'intermediate' ? 'Intermediate' : 'Beginner') + '</span></div></div>' + diff + rows +
     '<p class="muted center">Tap an exercise to see how to do it.</p>';
 }
 
@@ -182,7 +189,7 @@ function viewProgress() {
   var rows = '', base = weekStart(dk());
   for (var j = 0; j < 4; j++) {
     var s = addDays(base, -7 * j), ph = weekPhoto(s), wo = weekWorkouts(s), ok = weekComplete(s);
-    rows += '<div class="dayrow"><span class="dot ' + (ok ? 'done' : 'miss') + '"></span>' +
+    rows += '<div class="dayrow"><span class="dot ' + (ok ? 'done' : (wo > 0 ? 'miss' : '')) + '"></span>' +
       '<span class="dname">Week of ' + parseKey(s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + '</span>' +
       '<span class="dmeta">' + wo + ' workout' + (wo === 1 ? '' : 's') + ' · photo ' + (ph ? 'yes' : 'no') + '</span></div>';
   }

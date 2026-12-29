@@ -8,10 +8,11 @@ document.addEventListener('click', function (ev) {
 
   if (act === 'start-app') { S.onboarded = true; saveState(); render(); return; }
   if (act === 'pick-place') {
-    S.place = v; S.plan = v + '-beginner'; saveState(); TAB = 'today'; render(); return;
+    S.place = v; S.diff = S.diff || 'beginner'; S.plan = v + '-' + S.diff; saveState(); TAB = 'today'; render(); return;
   }
   if (act === 'tab') { TAB = v; render(); return; }
-  if (act === 'place') { S.place = v; S.plan = v + '-' + (S.plan.split('-')[1] || 'beginner'); saveState(); render(); return; }
+  if (act === 'place') { S.place = v; S.plan = v + '-' + (S.diff || 'beginner'); saveState(); render(); return; }
+  if (act === 'diff') { S.diff = v; S.plan = S.place + '-' + v; saveState(); render(); return; }
   if (act === 'start') { openWorkout(); return; }
   if (act === 'close') { closeWorkout(); return; }
   if (act === 'set') { toggleSet(+el.getAttribute('data-i'), +el.getAttribute('data-j')); return; }
@@ -122,7 +123,8 @@ if (photoInput) {
 function boot() {
   var h = (location.hash || '').replace('#', '');
   if (TABS.some(function (t) { return t[0] === h; })) TAB = h;
-  if (!PLANS[S.plan]) S.plan = (S.place || 'home') + '-beginner';
+  S.diff = S.diff || 'beginner';
+  if (!PLANS[S.plan]) S.plan = (S.place || 'home') + '-' + S.diff;
   render();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

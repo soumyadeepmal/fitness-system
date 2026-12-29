@@ -3,7 +3,7 @@ var KEY = 'fs_v2';
 var S = loadState();
 
 function defaults() {
-  return { v: 2, onboarded: false, place: null, plan: 'home-beginner',
+  return { v: 2, onboarded: false, place: null, diff: 'beginner', plan: 'home-beginner',
     logs: {}, weights: {}, photos: {}, created: dk() };
 }
 function loadState() {
@@ -45,7 +45,10 @@ function weekStart(k) {
 }
 
 /* ---- plan ---- */
-function plan() { return PLANS[S.plan] || PLANS['home-beginner']; }
+function plan() {
+  var key = (S.place || 'home') + '-' + (S.diff || 'beginner');
+  return PLANS[key] || PLANS[S.plan] || PLANS['home-beginner'];
+}
 function dayInfo(k) { return plan().week[dowOf(k)]; }
 function logOf(k) { return S.logs[k] || null; }
 function isDone(k) { var l = logOf(k); return !!(l && l.done); }
