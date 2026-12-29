@@ -139,7 +139,7 @@ function viewPlan() {
       '<div class="spread" style="margin:0"><div><h3 style="margin:0">' + names[d] + (isToday ? ' · today' : '') + '</h3>' +
       '<div style="font-weight:700;font-size:14.5px">' + esc(info.title) + '</div>' +
       '<p class="muted">' + esc(info.focus) + (info.min ? ' · ' + info.min + ' min' : '') + '</p></div>' +
-      '<span class="chip">' + (info.type === 'workout' ? '💪' : info.type === 'walk' ? '🚶' : '😴') + '</span></div>' +
+      '<span class="chip">' + (info.type === 'workout' ? 'Workout' : info.type === 'walk' ? 'Walk' : 'Rest') + '</span></div>' +
       (info.ex.length ? exList(info.ex) : '') + '</div>';
   }).join('');
   return '<div class="card"><h2>' + plan().name + '</h2><p class="muted">' + plan().sub + '</p>' +
