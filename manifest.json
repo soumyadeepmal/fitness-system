@@ -1,7 +1,7 @@
 {
   "name": "Fitness System",
   "short_name": "Fitness",
-  "description": "Free workout and fitness tracker. No ads, no premium. Created by Soumyadeep Mal.",
+  "description": "Workout plans, daily log and progress tracker. Created by Soumyadeep Mal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

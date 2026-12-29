@@ -3,7 +3,7 @@
 A free fitness and gym tracker. No ads, no premium, no account.
 Everything is saved on the phone with local storage, so it works offline.
 
-Made by Soumyadeep.
+Made by Soumyadeep Mal.
 
 ## What it does
 

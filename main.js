@@ -80,7 +80,7 @@ function sendHelp() {
       From: 'Fitness System app'
     })
   }).then(function (r) { return r.json(); }).then(function () {
-    if (st) st.textContent = 'Sent. Soumyadeep will get it by email.';
+    if (st) st.textContent = 'Sent. Soumyadeep Mal will get it by email.';
     if (msgEl) msgEl.value = '';
     toast('Message sent');
   }).catch(function () {

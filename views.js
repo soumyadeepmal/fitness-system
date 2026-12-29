@@ -25,7 +25,7 @@ function viewWelcome() {
     '<div class="wline"></div>' +
     '<p class="wby">Created by Soumyadeep Mal</p>' +
     '<button class="btn gold wbtn" data-act="start-app">Continue</button>' +
-    '<p class="wtiny">Made by Soumyadeep</p>' +
+    '<p class="wtiny">Made by Soumyadeep Mal</p>' +
   '</div>';
 }
 
@@ -38,7 +38,7 @@ function viewPlace() {
       '<span class="pct">Home Workout</span><span class="pcs">No equipment, body weight and one bag</span></button>' +
     '<button class="placecard" data-act="pick-place" data-v="gym">' +
       '<span class="pct">Gym</span><span class="pcs">Machines, dumbbells and a barbell</span></button>' +
-    '<p class="wtiny">Made by Soumyadeep</p>' +
+    '<p class="wtiny">Made by Soumyadeep Mal</p>' +
   '</div>';
 }
 
@@ -46,7 +46,7 @@ function topBar() {
   return '<div class="topbar">' +
     '<div class="brandrow">' +
       '<div><div class="brand"><span class="logo">FS</span>Fitness System</div>' +
-      '<div class="sub">Made by Soumyadeep</div></div>' +
+      '<div class="sub">Made by Soumyadeep Mal</div></div>' +
       '<div class="streakpill"><span class="klabel">Streak</span> ' + streak() + ' day' + (streak() === 1 ? '' : 's') + '</div>' +
     '</div>' +
     '<div class="seg">' +
@@ -237,14 +237,14 @@ function weightChart(keys) {
 function viewHelp() {
   return '<h2 style="margin:4px 0 12px">Help</h2>' +
     '<div class="card"><h3>Write your problem</h3>' +
-    '<p class="muted">It goes straight to Soumyadeep by email. You can also leave your name and email so he can reply.</p>' +
+    '<p class="muted">It goes straight to Soumyadeep Mal by email. You can also leave your name and email so he can reply.</p>' +
     '<label class="field" style="margin-top:12px">Your name (optional)</label>' +
     '<input type="text" id="helpName" placeholder="Your name">' +
     '<label class="field" style="margin-top:12px">Your email (optional)</label>' +
     '<input type="text" id="helpEmail" inputmode="email" placeholder="you@example.com">' +
     '<label class="field" style="margin-top:12px">Your problem</label>' +
     '<textarea id="helpMsg" placeholder="Write what is not working or what you need"></textarea>' +
-    '<div class="btns"><button class="btn gold" data-act="send-help">Send to Soumyadeep</button></div>' +
+    '<div class="btns"><button class="btn gold" data-act="send-help">Send to Soumyadeep Mal</button></div>' +
     '<div class="btns"><button class="btn ghost" data-act="mail-help">Send by email instead</button></div>' +
     '<p class="muted" id="helpStatus" style="margin-top:10px"></p>' +
     '<p class="muted" style="margin-top:6px;font-size:12px">If sending fails, use the email button. It opens your mail app with the message ready.</p></div>' +
