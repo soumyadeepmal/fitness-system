@@ -119,9 +119,15 @@ function weightCard() {
     '<p class="muted" style="margin-top:8px">' + (w ? 'Saved today: ' + w + ' kg' : 'kg. One entry a day is enough.') + '</p></div>';
 }
 
+function musicBar() {
+  return '<a class="musicbar" href="https://musicnest.me/" target="_blank" rel="noopener">' +
+    '<span class="mnote">&#9834;</span><span class="mtext">Music</span>' +
+    '<span class="mhint">Play while you train</span><span class="mgo">&#8599;</span></a>';
+}
+
 function viewToday() {
   var k = dk(), info = dayInfo(k), l = logOf(k), done = isDone(k);
-  return '<div class="card">' +
+  return musicBar() + '<div class="card">' +
     '<div class="spread"><div><h3 style="margin:0">' + prettyDay(k) + ' · ' + plan().name + '</h3>' +
     '<h2>' + esc(info.title) + '</h2></div>' + (done ? '<div class="chip gold">Done</div>' : '') + '</div>' +
     '<p class="muted">' + esc(info.focus) + (info.min ? ' · about ' + info.min + ' min' : '') + '</p>' +

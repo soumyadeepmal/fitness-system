@@ -144,3 +144,10 @@ textarea{min-height:96px;resize:vertical}
 .btn.music{min-height:42px;font-size:13px;padding:0 14px;text-decoration:none}
 .musicrow{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .musicrow .btn.music{flex:0 0 auto}
+
+.musicbar{display:flex;align-items:center;gap:10px;margin:0 0 13px;padding:0 14px;min-height:52px;border:1px solid rgba(212,175,55,.5);border-radius:14px;background:linear-gradient(160deg,rgba(212,175,55,.16),rgba(212,175,55,.05));color:#fdf6e6;text-decoration:none;font-weight:800;font-size:15px}
+.musicbar .mnote{font-size:18px;line-height:1;color:var(--gold)}
+.musicbar .mtext{letter-spacing:.02em}
+.musicbar .mhint{margin-left:auto;font-weight:600;font-size:11.5px;color:var(--dim);text-align:right}
+.musicbar .mgo{font-size:13px;color:var(--gold)}
+.musicbar:active{transform:translateY(1px)}
