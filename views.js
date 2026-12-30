@@ -216,8 +216,17 @@ function viewLog() {
       '<span class="dname">' + prettyDay(d) + ' \u00b7 ' + esc(info.title) + '</span>' +
       '<span class="dmeta">' + (wt ? wt + ' kg' : '') + '</span></div>';
   }
-  return form + '<div class="card"><div class="spread"><h3 style="margin:0">Last 7 days</h3>' +
-    '<span class="chip">7 days</span></div>' + hist + '</div>';
+  var hasHist = Object.keys(S.logs).some(function (kk) {
+    var lg = S.logs[kk] || {};
+    if (lg.done) return true;
+    if (lg.note && String(lg.note).trim()) return true;
+    return Object.keys(lg.sets || {}).some(function (i) { return (lg.sets[i] || []).some(Boolean); });
+  });
+  var histCard = hasHist
+    ? '<div class="card"><div class="spread"><h3 style="margin:0">Last 7 days</h3>' +
+      '<span class="chip">7 days</span></div>' + hist + '</div>'
+    : '<div class="card"><p class="muted small" style="margin:0">Your last 7 days will appear here after your first log.</p></div>';
+  return form + histCard;
 }
 
 function stat(v, k) { return '<div class="stat"><div class="v">' + v + '</div><div class="k">' + k + '</div></div>'; }
