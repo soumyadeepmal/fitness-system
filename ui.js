@@ -10,6 +10,57 @@ function ensureLog(k) {
   return S.logs[k];
 }
 
+function openSheet(html) {
+  var s = document.getElementById('sheet');
+  if (!s) { s = document.createElement('div'); s.id = 'sheet'; s.className = 'sheet'; document.body.appendChild(s); }
+  s.innerHTML = '<div class="inner">' + html + '</div>';
+  s.scrollTop = 0;
+}
+
+function closeSheet() {
+  var s = document.getElementById('sheet');
+  if (s) s.remove();
+}
+
+function sheetHead(title, sub) {
+  return '<div class="sheet-head"><div><div class="sub">' + esc(sub) + '</div>' +
+    '<h2 style="margin:2px 0 0">' + esc(title) + '</h2></div>' +
+    '<button class="closebtn" data-act="close">Close</button></div>';
+}
+
+function openDaySheet(dow) {
+  var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var info = plan().week[dow];
+  var body = info.ex.length
+    ? exList(info.ex)
+    : '<p class="muted">' + (info.type === 'walk' ? 'Walk day. Keep it easy.' : 'Rest day. Sleep and food.') + '</p>';
+  openSheet(sheetHead(info.title, names[dow]) +
+    '<div class="card"><p class="muted">' + esc(info.focus) + (info.min ? ' \u00b7 ' + info.min + ' min' : '') + '</p>' +
+    '<div class="chips"><span class="chip">' + (info.type === 'workout' ? 'Workout' : (info.type === 'walk' ? 'Walk' : 'Rest')) + '</span>' +
+    '<span class="chip">' + esc(plan().name) + '</span></div></div>' +
+    '<div class="card">' + body + '<p class="muted small" style="margin-top:8px">Tap an exercise to see how to do it.</p></div>');
+}
+
+function openWeightSheet() {
+  var k = dk(), w = S.weights[k];
+  openSheet(sheetHead('Weight', 'Today') +
+    '<div class="card"><label class="field">Weight in kg</label>' +
+    '<div class="inrow"><input type="number" id="weightInput" inputmode="decimal" step="0.1" placeholder="' + (lastWeight() || 60) + '" value="' + (w || '') + '">' +
+    '<button class="btn sm gold" data-act="save-weight">Save</button></div>' +
+    '<p class="muted" style="margin-top:8px">' + (w ? 'Saved today: ' + w + ' kg' : 'One entry a day is enough.') + '</p></div>' +
+    '<p class="muted center">Your weight line shows in Progress.</p>');
+}
+
+function openPhotoSheet() {
+  var k = dk(), wk = isoWeek(k), ph = S.photos[wk], done = weekComplete(k);
+  openSheet(sheetHead('Week photo', wk) +
+    '<div class="card">' +
+    (ph ? '<div class="photos" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px"><div class="photo"><img src="' + ph + '" alt="This week"><div class="tag">' + wk + '</div></div></div>' : '') +
+    '<p class="muted">The week is not complete without one photo. Same light, same place, once a week.</p>' +
+    '<div class="btns"><button class="btn gold" data-act="add-photo">' + (ph ? 'Replace this week photo' : 'Add this week photo') + '</button></div>' +
+    '<p class="muted" style="margin-top:8px">' + (done ? 'This week counts as complete.' : 'Do one workout this week to close it.') + '</p></div>');
+}
+
 function openWorkout() {
   var k = dk(), info = dayInfo(k), l = ensureLog(k);
   WO = { k: k, info: info, sets: l.sets };

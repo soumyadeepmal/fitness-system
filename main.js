@@ -34,7 +34,10 @@ document.addEventListener('click', function (ev) {
   if (act === 'place') { S.place = v; S.plan = v + '-' + (S.diff || 'beginner'); saveState(); render(); return; }
   if (act === 'diff') { S.diff = v; S.plan = S.place + '-' + v; saveState(); render(); return; }
   if (act === 'start') { openWorkout(); return; }
-  if (act === 'close') { closeWorkout(); return; }
+  if (act === 'close') { if (WO) closeWorkout(); else closeSheet(); return; }
+  if (act === 'weight-sheet') { openWeightSheet(); return; }
+  if (act === 'plan-day') { openDaySheet(+v); return; }
+  if (act === 'photo-sheet') { openPhotoSheet(); return; }
   if (act === 'set') { toggleSet(+el.getAttribute('data-i'), +el.getAttribute('data-j')); return; }
   if (act === 'stop-rest') { stopTimer(); return; }
   if (act === 'finish') { finishWorkout(); return; }
@@ -86,7 +89,7 @@ function saveWeight(val) {
   var n = parseFloat(val);
   if (!val || isNaN(n) || n < 20 || n > 300) { toast('Enter a weight in kg'); return; }
   S.weights[dk()] = Math.round(n * 10) / 10;
-  saveState(); render(); toast('Weight saved: ' + S.weights[dk()] + ' kg');
+  saveState(); closeSheet(); render(); toast('Weight saved: ' + S.weights[dk()] + ' kg');
 }
 
 function sendHelp() {
@@ -138,7 +141,7 @@ if (photoInput) {
         S.photos[wk] = data;
         var keys = Object.keys(S.photos).sort();
         while (keys.length > 12) { delete S.photos[keys.shift()]; }
-        saveState(); render();
+        saveState(); closeSheet(); render();
         toast(weekComplete(dk()) ? 'Photo saved. Week complete.' : 'Photo saved.');
       };
       img.src = reader.result;
@@ -147,6 +150,27 @@ if (photoInput) {
     photoInput.value = '';
   });
 }
+
+/* swipe left/right between the five tabs */
+var swipeX = 0, swipeY = 0, swipeOn = false;
+document.addEventListener('touchstart', function (e) {
+  if (e.touches.length !== 1) { swipeOn = false; return; }
+  swipeX = e.touches[0].clientX; swipeY = e.touches[0].clientY; swipeOn = true;
+}, { passive: true });
+document.addEventListener('touchend', function (e) {
+  if (!swipeOn) return;
+  swipeOn = false;
+  if (!S.onboarded || !S.place) return;
+  if (document.getElementById('sheet')) return;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - swipeX, dy = t.clientY - swipeY;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  var i = TABS.map(function (x) { return x[0]; }).indexOf(TAB);
+  var j = i + (dx < 0 ? 1 : -1);
+  if (j < 0 || j >= TABS.length) return;
+  TAB = TABS[j][0];
+  render();
+}, { passive: true });
 
 function boot() {
   var h = (location.hash || '').replace('#', '');
