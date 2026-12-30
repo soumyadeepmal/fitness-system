@@ -1,5 +1,25 @@
 /* Fitness System v2 - events, photo, help mail, start. */
 var HELP_ENDPOINT = 'https://formsubmit.co/ajax/soumyadeepmal960@gmail.com';
+var installPrompt = null;
+
+/* Install to home screen: only shown when this browser offers it */
+function syncInstall() {
+  var show = !!installPrompt;
+  var btn = document.querySelector('[data-act="install"]');
+  var hint = document.querySelector('.winstallhint');
+  if (btn) btn.hidden = !show;
+  if (hint) hint.hidden = !show;
+}
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  installPrompt = e;
+  syncInstall();
+});
+window.addEventListener('appinstalled', function () {
+  installPrompt = null;
+  syncInstall();
+  toast('Fitness System added to your home screen');
+});
 
 document.addEventListener('click', function (ev) {
   var el = ev.target.closest('[data-act]');
@@ -34,6 +54,14 @@ document.addEventListener('click', function (ev) {
     l3.note = ni ? ni.value.slice(0, 500) : '';
     if (wi && wi.value) saveWeight(wi.value);
     saveState(); render(); toast('Log saved'); return;
+  }
+  if (act === 'install') {
+    if (!installPrompt) { toast('Open your browser menu and tap Add to home screen'); return; }
+    installPrompt.prompt();
+    installPrompt.userChoice.then(function (c) {
+      if (c && c.outcome === 'accepted') { installPrompt = null; syncInstall(); toast('Added to home screen'); }
+    }).catch(function () {});
+    return;
   }
   if (act === 'add-photo') { var pi = document.getElementById('photoInput'); if (pi) pi.click(); return; }
   if (act === 'send-help') { sendHelp(); return; }

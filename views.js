@@ -4,18 +4,34 @@ var TABS = [['today', 'Today'], ['plan', 'Plan'], ['log', 'Log'], ['progress', '
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+var lastScreen = null;
+
+function screenKey() { return S.onboarded ? (S.place ? 'app:' + TAB : 'place') : 'welcome'; }
+
 function render() {
   var app = document.getElementById('app');
   var nav = document.getElementById('nav');
   var foot = document.querySelector('.sitefoot');
-  if (!S.onboarded) { app.innerHTML = viewWelcome(); nav.innerHTML = ''; nav.style.display = 'none'; if (foot) foot.style.display = 'none'; return; }
-  if (!S.place) { app.innerHTML = viewPlace(); nav.innerHTML = ''; nav.style.display = 'none'; if (foot) foot.style.display = 'none'; return; }
-  nav.style.display = '';
-  if (foot) foot.style.display = '';
-  var body = TAB === 'plan' ? viewPlan() : TAB === 'log' ? viewLog() : TAB === 'progress' ? viewProgress() : TAB === 'help' ? viewHelp() : viewToday();
-  app.innerHTML = topBar() + body + '<div class="navpad"></div>';
-  nav.innerHTML = navBar();
-  window.scrollTo(0, 0);
+  var y = window.scrollY || 0;
+  var key = screenKey(), changed = key !== lastScreen;
+
+  if (key === 'welcome' || key === 'place') {
+    app.innerHTML = key === 'welcome' ? viewWelcome() : viewPlace();
+    nav.innerHTML = ''; nav.style.display = 'none';
+    if (foot) foot.style.display = 'none';
+  } else {
+    nav.style.display = '';
+    if (foot) foot.style.display = '';
+    var body = TAB === 'plan' ? viewPlan() : TAB === 'log' ? viewLog() : TAB === 'progress' ? viewProgress() : TAB === 'help' ? viewHelp() : viewToday();
+    app.innerHTML = topBar() + body + '<div class="navpad"></div>';
+    nav.innerHTML = navBar();
+  }
+  lastScreen = key;
+  window.scrollTo(0, changed ? 0 : y);
+  app.classList.remove('anim');
+  void app.offsetWidth;
+  app.classList.add('anim');
+  if (typeof syncInstall === 'function') syncInstall();
 }
 
 function viewWelcome() {
@@ -25,6 +41,8 @@ function viewWelcome() {
     '<div class="wline"></div>' +
     '<p class="wby">Created by Soumyadeep Mal</p>' +
     '<button class="btn gold wbtn" data-act="start-app">Continue</button>' +
+    '<button class="btn ghost winstall" data-act="install" hidden>Install app</button>' +
+    '<p class="wsub winstallhint" hidden>Adds Fitness System to your home screen. Opens full screen, no browser bars.</p>' +
     '<p class="wtiny">Made by Soumyadeep Mal</p>' +
   '</div>';
 }
@@ -127,7 +145,7 @@ function musicBar() {
 
 function viewToday() {
   var k = dk(), info = dayInfo(k), l = logOf(k), done = isDone(k);
-  return musicBar() + '<div class="card">' +
+  var main = musicBar() + '<div class="card">' +
     '<div class="spread"><div><h3 style="margin:0">' + prettyDay(k) + ' · ' + plan().name + '</h3>' +
     '<h2>' + esc(info.title) + '</h2></div>' + (done ? '<div class="chip gold">Done</div>' : '') + '</div>' +
     '<p class="muted">' + esc(info.focus) + (info.min ? ' · about ' + info.min + ' min' : '') + '</p>' +
@@ -135,8 +153,10 @@ function viewToday() {
     '<div class="btns">' + (info.type === 'workout'
       ? '<button class="btn gold" data-act="start">' + (done ? 'Open workout' : 'Start workout') + '</button>'
       : '<button class="btn gold" data-act="quick-done">' + (done ? 'Done for today' : 'Mark today done') + '</button>') + '</div>' +
-  '</div>' + weekStrip() + photoCard() + weightCard() +
-  '<p class="muted center" style="margin-top:14px">' + esc(plan().tip) + '</p>';
+  '</div>';
+  var side = weekStrip() + photoCard() + weightCard();
+  return '<div class="grid2"><div class="col">' + main + '</div><div class="col">' + side + '</div></div>' +
+    '<p class="muted center" style="margin-top:14px">' + esc(plan().tip) + '</p>';
 }
 
 function viewPlan() {
@@ -157,8 +177,9 @@ function viewPlan() {
   '</div>';
   return '<div class="card"><h2>' + plan().name + '</h2><p class="muted">' + plan().sub + '</p>' +
     '<div class="chips"><span class="chip gold">' + (plan().place === 'home' ? 'Home plan' : 'Gym plan') + '</span>' +
-    '<span class="chip">' + (S.diff === 'intermediate' ? 'Intermediate' : 'Beginner') + '</span></div></div>' + diff + rows +
-    '<p class="muted center">Tap an exercise to see how to do it.</p>';
+    '<span class="chip">' + (S.diff === 'intermediate' ? 'Intermediate' : 'Beginner') + '</span></div></div>' + diff +
+    '<div class="planrows">' + rows + '</div>' +
+    '<p class="muted center" style="margin-top:13px">Tap an exercise to see how to do it.</p>';
 }
 
 function viewLog() {
@@ -178,8 +199,9 @@ function viewLog() {
       '<span class="dname">' + prettyDay(d) + ' · ' + esc(info.title) + '</span>' +
       '<span class="dmeta">' + (wt ? wt + ' kg' : '') + '</span></div>';
   }
-  return form + '<div class="card"><div class="spread"><h3 style="margin:0">Last 14 days</h3>' +
-    '<span class="chip">14 days</span></div>' + hist + '</div>';
+  return '<div class="grid2"><div class="col">' + form + '</div><div class="col">' +
+    '<div class="card"><div class="spread"><h3 style="margin:0">Last 14 days</h3>' +
+    '<span class="chip">14 days</span></div>' + hist + '</div></div></div>';
 }
 
 function stat(v, k) { return '<div class="stat"><div class="v">' + v + '</div><div class="k">' + k + '</div></div>'; }
@@ -211,14 +233,15 @@ function viewProgress() {
   return '<h2 style="margin:4px 0 12px">Progress</h2>' +
     '<div class="stats">' + stat(streak(), 'Day streak') + stat(total, 'Workouts done') +
     stat(weeks, 'Weeks complete') + stat((diff > 0 ? '+' : '') + (Math.round(diff * 10) / 10), 'Weight change kg') + '</div>' +
-    '<div class="card"><div class="spread"><h3 style="margin:0">Weeks</h3><span class="chip">photo needed</span></div>' + rows +
+    '<div class="grid2">' +
+    '<div class="col"><div class="card"><div class="spread"><h3 style="margin:0">Weeks</h3><span class="chip">photo needed</span></div>' + rows +
     '<p class="muted" style="margin-top:8px">A week counts only when it has a photo and at least one workout.</p></div>' +
     '<div class="card"><div class="spread"><h3 style="margin:0">Weight</h3>' +
-    '<span class="chip">' + (wkeys.length ? wkeys.length + ' entries' : 'no entries') + '</span></div>' + weightChart(wkeys) + '</div>' +
-    '<div class="card"><div class="spread"><h3 style="margin:0">Weekly photos</h3>' +
+    '<span class="chip">' + (wkeys.length ? wkeys.length + ' entries' : 'no entries') + '</span></div>' + weightChart(wkeys) + '</div></div>' +
+    '<div class="col"><div class="card"><div class="spread"><h3 style="margin:0">Weekly photos</h3>' +
     '<button class="btn sm gold" data-act="add-photo">Add</button></div>' + photoGrid + '</div>' +
-    '<div class="card"><h3>Data</h3><p class="muted">Everything is saved on this phone only. No account, no server, no ads.</p>' +
-    '<div class="btns"><button class="btn ghost" data-act="reset">Delete all data</button></div></div>';
+    '<div class="card"><h3>Data</h3><p class="muted">Everything is saved on this phone only. No account, no server.</p>' +
+    '<div class="btns"><button class="btn ghost" data-act="reset">Delete all data</button></div></div></div></div>';
 }
 
 function weightChart(keys) {
@@ -241,7 +264,7 @@ function weightChart(keys) {
 }
 
 function viewHelp() {
-  return '<h2 style="margin:4px 0 12px">Help</h2>' +
+  return '<h2 style="margin:4px 0 12px">Help</h2><div class="grid2"><div class="col">' +
     '<div class="card"><h3>Write your problem</h3>' +
     '<p class="muted">It goes straight to Soumyadeep Mal by email. You can also leave your name and email so he can reply.</p>' +
     '<label class="field" style="margin-top:12px">Your name (optional)</label>' +
@@ -253,9 +276,10 @@ function viewHelp() {
     '<div class="btns"><button class="btn gold" data-act="send-help">Send to Soumyadeep Mal</button></div>' +
     '<div class="btns"><button class="btn ghost" data-act="mail-help">Send by email instead</button></div>' +
     '<p class="muted" id="helpStatus" style="margin-top:10px"></p>' +
-    '<p class="muted" style="margin-top:6px;font-size:12px">If sending fails, use the email button. It opens your mail app with the message ready.</p></div>' +
-    '<div class="card"><h3>Quick answers</h3>' +
-    '<p class="muted">Your data stays on this phone. No login, no ads, no premium.<br>' +
+    '<p class="muted" style="margin-top:6px;font-size:12px">If sending fails, use the email button. It opens your mail app with the message ready.</p></div></div>' +
+    '<div class="col"><div class="card"><h3>Quick answers</h3>' +
+    '<p class="muted">Your data stays on this phone. No login, no account.<br>' +
     'The week is complete only after you add one photo.<br>' +
-    'Home and Gym can be changed at the top of any screen.</p></div>';
+    'Home and Gym can be changed at the top of any screen.<br>' +
+    'You can add the app to your home screen from the welcome screen.</p></div></div></div>';
 }
