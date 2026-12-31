@@ -1,5 +1,5 @@
-var CACHE = 'fitness-system-v10';
-var FILES = ['./', './index.html', './styles.css', './data.js', './app.js', './views.js', './ui.js', './main.js', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+var CACHE = 'fitness-system-v11';
+var FILES = ['./', './index.html', './styles.css', './data.js', './app.js', './views.js', './ui.js', './sharecard.js', './main.js', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });

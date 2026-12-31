@@ -146,14 +146,3 @@ var PLANS = {
     ]
   }
 };
-
-var LEVELS = [
-  { xp: 0, name: "Rookie" },
-  { xp: 80, name: "Starter" },
-  { xp: 200, name: "Builder" },
-  { xp: 400, name: "Grinder" },
-  { xp: 700, name: "Athlete" },
-  { xp: 1100, name: "Beast" },
-  { xp: 1600, name: "Machine" },
-  { xp: 2300, name: "Legend" }
-];

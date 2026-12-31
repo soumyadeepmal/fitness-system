@@ -69,16 +69,16 @@ body{
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:linear-gradient(150deg,var(--gold2),var(--gold));color:#1a1405;cursor:pointer;min-height:48px;width:100%}
 .btn.gold{background:linear-gradient(150deg,var(--gold2),var(--gold));color:#1a1405}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn.sm{min-height:40px;padding:9px 13px;font-size:13.5px;width:auto}
+.btn.sm{min-height:40px;padding:9px 13px;font-size:13.5px;width:auto;white-space:nowrap}
 .btn.big{min-height:56px;font-size:17px;letter-spacing:.04em}
 .btn:active{transform:translateY(1px)}
 .btns{display:flex;gap:9px;margin-top:12px}
 .btns .btn{width:auto;flex:1}
 
-.xpwrap{margin-top:10px}
-.xpbar{height:8px;border-radius:99px;background:#0d0d0c;border:1px solid var(--line);overflow:hidden}
-.xpfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s}
-.xptext{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:5px}
+.progwrap{margin-top:10px}
+.progbar{height:8px;border-radius:99px;background:#0d0d0c;border:1px solid var(--line);overflow:hidden}
+.progfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s}
+.progtext{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:5px}
 
 .exlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .ex{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
@@ -139,10 +139,10 @@ textarea{min-height:96px;resize:vertical}
 .restbar .t{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold2)}
 .restbar .lbl{font-size:12px;color:var(--dim)}
 
-.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#1c1811;border:1px solid rgba(212,175,55,.45);color:var(--text);padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:60;opacity:0;pointer-events:none;transition:.25s;max-width:86vw;text-align:center}
+.toast{position:fixed;left:50%;width:max-content;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#1c1811;border:1px solid rgba(212,175,55,.45);color:var(--text);padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:60;opacity:0;pointer-events:none;transition:.25s;max-width:86vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .center{text-align:center}
-.headbtns{display:flex;align-items:center;gap:8px}
+.headbtns{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .btn.music{min-height:42px;font-size:13px;padding:0 14px;text-decoration:none}
 .musicrow{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .musicrow .btn.music{flex:0 0 auto}
@@ -275,7 +275,7 @@ button,.btn,.placecard,.navitem,.setbox,.musicbar,.ex,.closebtn{touch-action:man
 .prow .chip{flex:0 0 auto}
 
 /* progress: compact stats + photo strip */
-.stats.compact{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.stats.compact{grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}
 .stats.compact .stat{padding:8px 12px;border-radius:14px}
 .stats.compact .stat .v{font-size:20px}
 .pstrip{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
@@ -292,3 +292,8 @@ textarea.xshort{min-height:40px}
 .spread{margin-bottom:8px}
 label.field{margin-bottom:4px}
 .card.tight .btn.sm{white-space:nowrap;flex:0 0 auto}
+
+/* share card */
+#shareStage{min-height:150px;display:flex;align-items:center;justify-content:center}
+.sharepreview{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:50vh;border-radius:14px;border:1px solid var(--line);background:#070707}
+@media (min-width:560px){.sharepreview{max-height:58vh}}

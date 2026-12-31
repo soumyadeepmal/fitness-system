@@ -38,6 +38,8 @@ document.addEventListener('click', function (ev) {
   if (act === 'weight-sheet') { openWeightSheet(); return; }
   if (act === 'plan-day') { openDaySheet(+v); return; }
   if (act === 'photo-sheet') { openPhotoSheet(); return; }
+  if (act === 'share-card') { openShareSheet(); return; }
+  if (act === 'do-share') { doShareCard(); return; }
   if (act === 'set') { toggleSet(+el.getAttribute('data-i'), +el.getAttribute('data-j')); return; }
   if (act === 'stop-rest') { stopTimer(); return; }
   if (act === 'finish') { finishWorkout(); return; }

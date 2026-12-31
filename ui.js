@@ -90,8 +90,8 @@ function renderSheet() {
     '<div class="sheet-head"><div><div class="sub">' + esc(WO.info.focus) + '</div>' +
     '<h2 style="margin:2px 0 0">' + esc(WO.info.title) + '</h2></div>' +
     '<button class="closebtn" data-act="close">Close</button></div>' +
-    '<div class="xpwrap" style="margin-bottom:14px"><div class="xpbar"><div class="xpfill" style="width:' + pct + '%"></div></div>' +
-    '<div class="xptext"><span>' + done + ' of ' + total + ' sets</span><span>' + pct + '%</span></div></div>' +
+    '<div class="progwrap" style="margin-bottom:14px"><div class="progbar"><div class="progfill" style="width:' + pct + '%"></div></div>' +
+    '<div class="progtext"><span>' + done + ' of ' + total + ' sets</span><span>' + pct + '%</span></div></div>' +
     '<div class="musicrow"><a class="btn sm ghost music" href="https://musicnest.me/" target="_blank" rel="noopener">Music</a>' +
     '<span class="muted" style="font-size:12px">Play music while you train</span></div>' +
     WO.info.ex.map(function (e, i) {

@@ -43,7 +43,7 @@ function viewWelcome() {
     '<button class="btn gold wbtn" data-act="start-app">Continue</button>' +
     '<button class="btn ghost winstall" data-act="install" hidden>Install app</button>' +
     '<p class="wsub winstallhint" hidden>Adds Fitness System to your home screen. Opens full screen, no browser bars.</p>' +
-    '<p class="wtiny">Made by Soumyadeep Mal</p>' +
+    '<p class="wtiny">Your data stays on this phone</p>' +
   '</div>';
 }
 
@@ -256,13 +256,15 @@ function viewProgress() {
     : '<p class="muted">No photo yet. The week needs one.</p>';
 
   return '<div class="stats compact">' + stat(streak(), 'Day streak') + stat(total, 'Workouts done') +
-    stat(weeks, 'Weeks complete') + stat((diff > 0 ? '+' : '') + (Math.round(diff * 10) / 10), 'Weight change kg') + '</div>' +
-    '<div class="card"><div class="spread"><h3 style="margin:0">Weeks</h3><span class="chip">photo needed</span></div>' + rows +
+    stat(weeks, 'Weeks complete') + stat((wkeys.length > 1 ? (diff > 0 ? '+' : '') + (Math.round(diff * 10) / 10) : '\u2014'), 'Weight change kg') + '</div>' +
+
+    '<div class="card"><div class="spread"><h3 style="margin:0">Weeks</h3><span class="chip">last 4 weeks</span></div>' + rows +
     '</div>' +
     '<div class="card"><div class="spread"><h3 style="margin:0">Weight</h3>' +
     '<span class="chip">' + (wkeys.length ? wkeys.length + ' entries' : 'no entries') + '</span></div>' + weightChart(wkeys) + '</div>' +
     '<div class="card"><div class="spread"><h3 style="margin:0">Weekly photos</h3>' +
-    '<button class="btn sm gold" data-act="photo-sheet">Add</button></div>' + strip + '</div>';
+    '<div class="headbtns"><button class="btn sm gold" data-act="share-card">Share card</button>' +
+    '<button class="btn sm ghost" data-act="photo-sheet">Add</button></div></div>' + strip + '</div>';
 }
 
 function keys0(a) { return a.length - 1; }
@@ -283,7 +285,7 @@ function weightChart(keys) {
   var dots = coords.map(function (c) { return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="3" fill="#d4af37"/>'; }).join('');
   return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
     '<polyline points="' + line + '" fill="none" stroke="#d4af37" stroke-width="2" stroke-linejoin="round"/>' + dots + '</svg>' +
-    '<div class="xptext"><span>first ' + vals[0] + ' kg</span><span>now ' + vals[vals.length - 1] + ' kg</span></div>';
+    '<div class="progtext"><span>first ' + vals[0] + ' kg</span><span>now ' + vals[vals.length - 1] + ' kg</span></div>';
 }
 
 function viewHelp() {
